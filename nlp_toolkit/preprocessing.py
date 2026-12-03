@@ -50,7 +50,7 @@ def normalize_whitespace(text):
 def tokenize(text):
     clean_text = text
     for i in range(len(text)):
-        if i > 0 and clean_text[i] == '-' and clean_text[i-1].isalpha() and clean_text[i+1].isalpha():
+        if i > 0 and i < len(text) - 1 and clean_text[i] == '-' and clean_text[i-1].isalpha() and clean_text[i+1].isalpha():
             clean_text = clean_text[:i] + ' ' + clean_text[i+1:]  # Replace hyphen with space
     return clean_text.split()
 
